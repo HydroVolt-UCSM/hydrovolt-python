@@ -12,6 +12,8 @@ import plotly.graph_objects as go
 import requests
 import streamlit as st
 
+from economic_tab import render_economic_tab
+
 from selector_core import find_candidate_families, point_near_family_boundary, Q_MIN, Q_MAX, H_MIN, H_MAX
 from pump_selection import (
     BASE_SELECTION_FREQUENCY_HZ, OPTIMIZATION_FREQUENCIES_HZ,
@@ -106,7 +108,7 @@ with header_content:
           <div class="eyebrow">Universidad Católica de Santa María · Ingeniería · Energías renovables</div>
           <div class="hero-title">HYDRO<span>VOLT</span></div>
           <div class="hero-sub">Evaluación preliminar de irrigación fotovoltaica para el Perú. Calcula la demanda de riego, dimensiona el sistema hidráulico, selecciona modelos Pedrollo, compara puntos de operación a distintas frecuencias y estima el generador fotovoltaico.</div>
-          <span class="tag">NASA POWER · comunidad AG</span><span class="tag">FAO-56 Penman–Monteith</span><span class="tag">Darcy–Weisbach</span><span class="tag">Colebrook–White</span><span class="tag">Pedrollo · 60 Hz</span>
+          <span class="tag">NASA POWER · comunidad AG</span><span class="tag">FAO-56 Penman–Monteith</span><span class="tag">Darcy–Weisbach</span><span class="tag">Colebrook–White</span><span class="tag">Pedrollo · 60 Hz</span><span class="tag">VAN · TIR · FV vs diésel</span>
         </div>
         """,
         unsafe_allow_html=True,
@@ -653,10 +655,11 @@ if download_nasa:
         st.error(f"No se pudo procesar la respuesta de NASA POWER: {exc}")
 
 # --------------------------------- Tabs --------------------------------------
-tab_agro, tab_hydraulic, tab_pv, tab_method = st.tabs([
+tab_agro, tab_hydraulic, tab_pv, tab_econ, tab_method = st.tabs([
     "🌱 Agricultura y NASA POWER",
     "💧 Sistema de bombeo",
     "☀️ Número de paneles FV",
+    "💰 Viabilidad económica",
     "📘 Metodología y fuentes",
 ])
 
@@ -783,6 +786,25 @@ with tab_agro:
             st.session_state.pv_result = None
             st.session_state.agro_signature = agro_signature
         st.session_state.irrigation_daily_volume = gross_daily_volume
+
+        # Demanda bruta de los 12 meses [m³/mes] para la evaluación económica (v1.5.1).
+        # V_m = max(0, ETo_m·Kc − Peff_m) / η · 10 m³/(mm·ha) · A · días_m
+        month_days = np.array([31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], dtype=float)
+        eto_m = monthly["ETo_mm_dia"].to_numpy(dtype=float)
+        precip_m = np.clip(np.nan_to_num(monthly["PRECTOTCORR"].to_numpy(dtype=float)), 0.0, None)
+        if peff_mode == "Estimar desde NASA POWER":
+            peff_m = precip_m * float(peff_factor_pct) / 100.0
+        elif peff_mode == "Ingresar P_eff manual":
+            peff_m = np.full(12, float(manual_peff))
+        else:
+            peff_m = np.zeros(12)
+        dnet_m = np.maximum(0.0, np.nan_to_num(eto_m) * float(kc_value) - peff_m)
+        monthly_gross_volume = dnet_m / irrigation_eff * 10.0 * float(hectares) * month_days
+        st.session_state.monthly_gross_volume_m3 = [float(v) for v in monthly_gross_volume]
+        critical_month = int(np.argmax(dnet_m)) + 1
+        if critical_month != month_num:
+            st.caption(f"Nota: el mes de mayor demanda neta es {MONTHS_ES[critical_month - 1]} "
+                       f"({dnet_m[critical_month - 1]:.2f} mm/día). Para dimensionar conviene usar el mes crítico.")
         st.session_state.irrigation_q_m3h = None
         st.session_state.selected_crop = crop
         st.session_state.selected_irrigation_method = irrigation_method
@@ -2001,7 +2023,12 @@ with tab_pv:
         st.markdown('<div class="warn-box">Completa la consulta NASA POWER y calcula primero la curva del sistema. Después ingresa la potencia nominal de los paneles y las eficiencias de motor/accionamiento para obtener el número de módulos.</div>', unsafe_allow_html=True)
 
 
-# ============================== TAB 4: MÉTODO ===============================
+# ======================= TAB 4: VIABILIDAD ECONÓMICA ========================
+with tab_econ:
+    render_economic_tab()
+
+
+# ============================== TAB 5: MÉTODO ===============================
 with tab_method:
     st.markdown("## Metodología, supuestos y fuentes")
     st.markdown("### Datos climáticos")
@@ -2015,6 +2042,10 @@ with tab_method:
     st.latex(r"P_h=\rho gQH,\quad P_{eje}=P_h/\eta_b,\quad P_{motor}=P_{eje}/\eta_m,\quad P_{entrada}=P_{motor}/\eta_{drive}")
     st.latex(r"E_{día}=P_{entrada}t_b,\quad P_{FV,req}=\frac{E_{día}}{HSP\,PR},\quad N_{mod}=\left\lceil\frac{1000P_{FV,req}}{P_{mod}}\right\rceil")
     st.markdown("El número de módulos se calcula por energía diaria conforme a las ecuaciones del informe. La potencia considerada con pico de arranque se reporta por separado; el criterio simplificado heredado queda disponible como comparación, pero no sustituye la verificación de corriente de arranque y capacidad de sobrecarga del controlador/variador.")
+    st.markdown("### Viabilidad económica y comparación con diésel")
+    st.latex(r"CCV=\sum_{t=0}^{N}\frac{C_t}{(1+i)^t},\qquad VAN_{inc}=\sum_{t=0}^{N}\frac{C_{t,diésel}-C_{t,FV}}{(1+i)^t}")
+    st.latex(r"V_{comb}=P\,\frac{V_{año}}{Q_{op}}\,c_{esp}\quad[\text{L/año}],\qquad CNA=\frac{CCV}{\sum_t V_{agua,t}/(1+i)^t}\quad[\text{moneda/m}^3]")
+    st.markdown("La alternativa diésel entrega el mismo caudal y altura y bombea el mismo volumen anual, igual a la demanda bruta de riego de los 12 meses calculada en la pestaña Agricultura (limitada a la capacidad del diseño); las horas anuales son V_año/Q_op. Las electrobombas se reponen según su vida útil en ambas alternativas y al final del horizonte se descuenta el valor residual lineal de los equipos. La evaluación es a precios constantes (tasa y alzas reales). En motobomba, P es la potencia al eje; con grupo electrógeno, la potencia eléctrica del motor de la bomba. El consumo se estima con un consumo específico editable (L/kWh) o con el consumo horario de la ficha técnica. El VAN incremental positivo indica que el ahorro de combustible, mantenimiento y reposiciones del diésel compensa la mayor inversión FV. La TIR incremental se resuelve por bisección y el periodo de recuperación se interpola sobre el flujo acumulado. Cada grupo de datos puede ingresarse en soles, dólares o euros; se convierte a la moneda de resultados con los tipos de cambio indicados (soles por unidad). El precio del diésel puede ingresarse por galón (1 gal = 3,785 L) o por litro. Emisiones: 2,68 kg CO₂ por litro de diésel.")
     st.markdown("### Sistemas de riego — supuestos iniciales")
     st.markdown("La recomendación se asigna por tipo de cultivo como punto de partida y puede modificarse. Los valores predeterminados de eficiencia son orientativos: surcos/inundación 60%, aspersión 75%, microaspersión 85% y goteo 90%. La eficiencia real debe verificarse en campo y depende de conducción, distribución, aplicación, suelo, topografía, presión y mantenimiento.")
     st.markdown("### Curva del sistema hidráulico")
@@ -2041,4 +2072,4 @@ with tab_method:
     st.markdown('<div class="warn-box"><b>Advertencia de alcance:</b> las listas de cultivos por departamento son una base inicial de cultivos regionalmente representativos; no constituyen un mapa oficial de aptitud agroecológica ni garantizan que sean recomendables en cualquier distrito. La recomendación de riego y sus eficiencias son criterios iniciales editables, no una selección agronómica definitiva. Antes de cerrar la tesis, deben contrastarse con estadísticas MIDAGRI/SIEA, INIA, suelo, topografía, calidad y disponibilidad de agua y calendario de siembra local. La preselección de familia Pedrollo proviene de contornos digitalizados aproximadamente; las ecuaciones H–Q se ajustan a los puntos del Excel proporcionado y no sustituyen la curva oficial del fabricante. No se dispone todavía de curvas de eficiencia, BEP ni NPSH para verificar el punto óptimo completo.</div>', unsafe_allow_html=True)
 
 st.markdown("---")
-st.caption("HYDROVOLT · Versión 1.4 en Python · Todos los resultados son de pre-dimensionamiento y deben validarse con datos de campo y fichas técnicas oficiales.")
+st.caption("HYDROVOLT · Versión 1.5.1 en Python · Todos los resultados son de pre-dimensionamiento y deben validarse con datos de campo y fichas técnicas oficiales.")

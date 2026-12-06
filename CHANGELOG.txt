@@ -1,3 +1,37 @@
+HYDROVOLT v1.5.1
+----------------
+CORRECCIONES AL MODULO ECONOMICO (revision del 6-dic-2026)
+- Volumen anual = demanda real: la pestana Agricultura calcula la demanda bruta de los 12 meses, V_m = max(0, ETo_m*Kc - Peff_m)/eta * 10 * A * dias_m [m3/mes], y la guarda para la evaluacion economica. Ambos sistemas bombean solo ese volumen; las horas anuales son V_anio/Q_op. Antes se bombeaba el caudal de diseno todos los dias de bombeo, lo que sobreestimaba el combustible diesel. Si la demanda de un mes supera la capacidad del diseno (Q*h*dias) se limita y se avisa (el mes de diseno no era el critico). Sin demanda mensual (modo ejemplo) se usa el criterio anterior con aviso.
+- Aviso en Agricultura cuando el mes de evaluacion no es el de mayor demanda neta.
+- Reposicion de la electrobomba segun su vida util (anios) en el sistema FV y en el grupo electrogeno. Antes la electrobomba nunca se reponia.
+- Valor residual lineal de modulos/BOS, variador, electrobomba y motor diesel (por horas) al final del horizonte (opcional, activado por defecto).
+- Valores iniciales de costos trasladados a cost_defaults.json, cada uno con unidad, moneda, fuente, fecha y estado (VERIFICADO/PENDIENTE). La pestana muestra la tabla de fuentes y cuantos valores siguen pendientes. Se retira la afirmacion no verificada sobre el tipo de cambio BCRP.
+- Evaluacion declarada a precios constantes: tasa de descuento y alzas en terminos reales; nota sobre IGV.
+- lcoe_* se renombra cost_per_shaft_kwh_* (es costo por kWh al eje, no un LCOE por kWh generado).
+- Aviso cuando el flujo incremental cambia de signo mas de una vez (TIR posiblemente no unica).
+- Pruebas automaticas: tests/test_economic_analysis.py (12 pruebas pytest).
+
+PRUEBAS REALIZADAS
+- pytest: 12 pruebas aprobadas (VAN recalculado independientemente, VAN(TIR)=0, TIR de caso de libro, precio de equilibrio, consumo de combustible, volumen mensual -> horas y combustible, reposicion de electrobomba, valor residual de arreglo FV y de motor por horas, validaciones).
+- streamlit.testing: la app y la pestana economica corren sin excepciones en modo ejemplo y con demanda mensual simulada (no se pudo probar la descarga real de NASA POWER en este entorno).
+
+HYDROVOLT v1.5
+--------------
+CAMBIOS DE ESTA VERSION
+- Nueva pestana "Viabilidad economica": compara el bombeo FV dimensionado con una alternativa diesel (motobomba de acople directo o grupo electrogeno + la misma electrobomba) que entrega el mismo caudal y altura durante las mismas horas.
+- Indicadores: inversion de cada sistema, costo de ciclo de vida (valor presente), VAN y TIR incrementales (FV - diesel), periodo de recuperacion simple y descontado, ahorro del primer ano, precio del diesel de equilibrio, costo nivelado del agua (moneda/m3), diesel evitado (gal y L/ano) y CO2 evitado.
+- Manejo de monedas: moneda de resultados (S/, US$ o EUR) y tipos de cambio editables (S/ por US$ y S/ por EUR). Cada grupo de datos (equipos FV, equipo diesel, combustible y mantenimiento) tiene su propia moneda de ingreso. Al cambiar la moneda de un grupo, los montos ya escritos se convierten automaticamente; al cambiar galon/litro tambien se convierte el precio. Tabla de verificacion "como se ingreso / en la moneda de resultados".
+- Graficas: costo acumulado descontado FV vs diesel con marca del periodo de recuperacion, composicion del costo de ciclo de vida y sensibilidad del VAN al precio del diesel, al costo de los equipos FV y a la tasa de descuento.
+- Flujo de caja anual descargable en CSV (indica la moneda).
+- Modo de ejemplo para explorar la pestana sin haber completado el flujo tecnico.
+- Codigo nuevo en economic_analysis.py (calculos) y economic_tab.py (interfaz). La pestana Metodologia incorpora las ecuaciones economicas.
+
+PRUEBAS REALIZADAS
+- Ejecucion completa de la aplicacion con streamlit.testing (sin excepciones) y capturas en navegador.
+- Cambio de moneda de ingreso USD -> PEN: el VAN no varia (los montos se convierten, no se reinterpretan). Resultados en US$ = resultados en S/ / tipo de cambio.
+- Cambio galon -> litro: el precio se divide entre 3,785 y el VAN no varia.
+- Precio de equilibrio del diesel verificado: VAN = 0 a ese precio.
+
 HYDROVOLT v1.4
 --------------
 CAMBIOS DE ESTA VERSION
