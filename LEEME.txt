@@ -1,6 +1,13 @@
-HYDROVOLT - VERSION 1.4
+HYDROVOLT - VERSION 1.5.1
 =======================
 Aplicacion web local en Python/Streamlit para la evaluacion preliminar de sistemas de irrigacion fotovoltaica en el Peru.
+
+NOVEDADES DE V1.5.1
+- Volumen anual de la evaluacion economica = demanda bruta de los 12 meses; reposicion de electrobombas; valor residual; costos iniciales con fuente en cost_defaults.json; pruebas automaticas (carpeta tests). Ver CHANGELOG.
+
+NOVEDADES DE V1.5
+- Pestana "Viabilidad economica" con comparacion FV vs diesel: VAN, TIR, recuperacion, costo de ciclo de vida, costo del agua por m3, diesel y CO2 evitados, sensibilidad y flujo de caja en CSV.
+- Ingreso de datos en soles, dolares o euros, con tipos de cambio editables (ver USO DE LA VIABILIDAD ECONOMICA).
 
 NOVEDADES DE V1.4
 - Se unifica la seleccion automatica: el modelo ganador a 60 Hz se utiliza directamente en el encabezado, el mensaje de seleccion, la ecuacion, la primera grafica, las curvas de frecuencia, la comparacion de potencia y el modulo FV. Se elimina la posibilidad de anunciar una bomba y graficar otra distinta.
@@ -13,6 +20,10 @@ NOVEDADES DE V1.4
 
 ARCHIVOS
 - app.py: interfaz Streamlit y flujo de calculo principal.
+- economic_analysis.py: calculos economicos (flujos, VAN, TIR, recuperacion, conversion de monedas).
+- economic_tab.py: interfaz de la pestana Viabilidad economica.
+- cost_defaults.json: valores iniciales de costos con su fuente, fecha y estado (reemplazar los PENDIENTE por cotizaciones).
+- tests/: pruebas automaticas (ejecutar con: python -m pytest).
 - selector_core.py: preseleccion orientativa de familias a partir del mapa Pedrollo.
 - pump_selection.py: ecuaciones de bomba, escalamiento por frecuencia, solucion de intersecciones, ranking a 60 Hz, verificacion de cumplimiento Q-H y estimacion de potencia.
 - pump_catalog.json: coeficientes H-Q de 63 modelos obtenidos desde el Excel.
@@ -42,6 +53,15 @@ USO DE LA SELECCION DE BOMBA
 9. Para limitar la busqueda de modelos, selecciona una familia concreta. El modelo se recomienda dentro de esa familia, siempre a 60 Hz.
 10. Activa Elegir modelo manualmente si necesitas inspeccionar un modelo especifico; la comparacion de frecuencias seguira usando ese mismo modelo.
 11. El modulo FV utiliza unicamente el punto de operacion de la menor frecuencia que cumple Q y H. Si no existe, el dimensionamiento FV queda bloqueado hasta corregir la seleccion o el sistema.
+
+USO DE LA VIABILIDAD ECONOMICA
+1. Calcula primero el numero de paneles en la pestana FV (o activa el sistema de EJEMPLO para explorar).
+2. En "Monedas y tipo de cambio" elige la moneda de RESULTADOS y escribe el tipo de cambio del dia (S/ por US$ y, si usas euros, S/ por EUR).
+3. Cada grupo tiene su propia moneda de INGRESO: equipos FV (normalmente US$), equipo diesel y combustible/mantenimiento (normalmente S/). Las etiquetas muestran el simbolo de la moneda elegida, por ejemplo "Modulos FV (US$ por Wp)" o "Precio del diesel (S/ por galon)".
+4. Si cambias la moneda de un grupo, los montos ya escritos se convierten con el tipo de cambio; no necesitas reescribirlos.
+5. El precio del diesel puede ingresarse por galon o por litro; al cambiar la unidad el valor tambien se convierte.
+6. Revisa la tabla "Ver como quedan los datos convertidos" antes de interpretar resultados.
+7. Los costos iniciales son referenciales: reemplazalos por cotizaciones reales.
 
 CRITERIO DE SELECCION Y REGULACION
 - La bomba se selecciona a 60 Hz comparando la interseccion H_bomba(Q) = H_sistema(Q) para cada modelo, sin extrapolar fuera del rango de caudal publicado.
