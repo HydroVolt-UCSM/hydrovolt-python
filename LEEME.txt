@@ -1,0 +1,72 @@
+HYDROVOLT - VERSION 1.4
+=======================
+Aplicacion web local en Python/Streamlit para la evaluacion preliminar de sistemas de irrigacion fotovoltaica en el Peru.
+
+NOVEDADES DE V1.4
+- Se unifica la seleccion automatica: el modelo ganador a 60 Hz se utiliza directamente en el encabezado, el mensaje de seleccion, la ecuacion, la primera grafica, las curvas de frecuencia, la comparacion de potencia y el modulo FV. Se elimina la posibilidad de anunciar una bomba y graficar otra distinta.
+- La busqueda de frecuencia ya no elige simplemente la interseccion geometricamente mas cercana. Evalua 60 a 45 Hz en pasos de 0.5 Hz y recomienda la MENOR frecuencia que cumple simultaneamente Qop >= Qd y Hop >= Hd.
+- Si ninguna frecuencia cumple ambos requisitos, HYDROVOLT no recomienda una frecuencia y bloquea el envio de un punto no conforme al dimensionamiento fotovoltaico.
+- La segunda grafica conserva las curvas completas de la misma bomba a 60, 55, 50 y 45 Hz; marca cada interseccion e indica si cumple el caudal y la altura de diseno. Tambien resalta la frecuencia minima factible cuando no coincide con las cuatro referencias.
+- Se incorpora comparacion de potencia al eje y potencia de entrada estimada a 60 Hz y a la frecuencia minima que cumple; muestra reduccion en kW y porcentaje, carga estimada respecto a P2 nominal y energia de entrada equivalente para entregar el mismo volumen diario.
+- Se agrega un barrido descargable de 60 a 45 Hz en pasos de 0.5 Hz con RPM, Q, H, potencia hidraulica, potencia al eje, potencia de entrada estimada, carga relativa a P2 y estado de cumplimiento.
+- Se distingue la potencia de entrada estimada con eficiencias asumidas de la ley ideal de afinidad P/P60=(f/60)^3.
+
+ARCHIVOS
+- app.py: interfaz Streamlit y flujo de calculo principal.
+- selector_core.py: preseleccion orientativa de familias a partir del mapa Pedrollo.
+- pump_selection.py: ecuaciones de bomba, escalamiento por frecuencia, solucion de intersecciones, ranking a 60 Hz, verificacion de cumplimiento Q-H y estimacion de potencia.
+- pump_catalog.json: coeficientes H-Q de 63 modelos obtenidos desde el Excel.
+- Ecuaciones_bombas_Pedrollo_F_60Hz.xlsx: archivo fuente de las ecuaciones de catalogo.
+- campo_prestaciones_pedrollo.png: mapa grafico para preseleccion orientativa de familias.
+- ucsm_logo.png: logotipo de la universidad.
+- requirements.txt: dependencias.
+- run_app.bat: instalacion de dependencias e inicio de la aplicacion en Windows.
+
+INSTALACION Y EJECUCION
+1. Instala Python 3.10 o superior desde https://www.python.org/downloads/ (marca Add Python to PATH).
+2. Descomprime el ZIP completo en una carpeta.
+3. Ejecuta run_app.bat.
+4. La primera ejecucion instala dependencias de Python; se requiere conexion a Internet.
+5. La aplicacion se abrira en el navegador, normalmente en http://localhost:8501.
+6. Para cerrar, vuelve a la consola y pulsa Ctrl+C.
+
+USO DE LA SELECCION DE BOMBA
+1. En Sistema de bombeo, ingresa caudal de diseno, altura estatica, tuberia y codos; pulsa CALCULAR CURVA DEL SISTEMA.
+2. La preseleccion por mapa muestra familias orientativas a partir del caudal de diseno y altura estatica; no es una seleccion definitiva.
+3. En Familia de bomba, deja el modo automatico para comparar los 63 modelos contra la curva total del sistema a 60 Hz. La bomba y la familia que aparecen en todos los resultados provienen del mismo registro de modelo.
+4. La primera grafica muestra esa bomba a 60 Hz junto con la curva del sistema, punto de diseno y punto real de operacion.
+5. La segunda grafica superpone las curvas de la MISMA bomba a 60, 55, 50 y 45 Hz.
+6. HYDROVOLT busca la frecuencia minima que aun satisface simultaneamente Qop >= Qd y Hop >= Hd, evaluando cada 0.5 Hz entre 60 y 45 Hz. Si no hay ninguna frecuencia factible, no presenta una recomendacion.
+7. En la comparacion de potencia se muestran P2 nominal, potencia al eje estimada a 60 Hz y a la frecuencia seleccionada, reduccion de potencia al eje en kW y porcentaje, potencia electrica de entrada estimada en ambos escenarios, reduccion electrica en kW y porcentaje y ahorro de energia de entrada para entregar el mismo volumen diario.
+8. La tabla expandible presenta el barrido completo de frecuencias en pasos de 0.5 Hz, incorpora reducciones de potencia al eje y de entrada respecto a 60 Hz y permite descargarlo en CSV.
+9. Para limitar la busqueda de modelos, selecciona una familia concreta. El modelo se recomienda dentro de esa familia, siempre a 60 Hz.
+10. Activa Elegir modelo manualmente si necesitas inspeccionar un modelo especifico; la comparacion de frecuencias seguira usando ese mismo modelo.
+11. El modulo FV utiliza unicamente el punto de operacion de la menor frecuencia que cumple Q y H. Si no existe, el dimensionamiento FV queda bloqueado hasta corregir la seleccion o el sistema.
+
+CRITERIO DE SELECCION Y REGULACION
+- La bomba se selecciona a 60 Hz comparando la interseccion H_bomba(Q) = H_sistema(Q) para cada modelo, sin extrapolar fuera del rango de caudal publicado.
+- Primero se priorizan las bombas cuyo punto de operacion a 60 Hz cubre o supera el punto de diseno (Qop >= Qd y Hop >= Hd); dentro de ese grupo se minimiza la desviacion relativa combinada de caudal y altura.
+- En modo automatico, el registro ganador se usa directamente como bomba seleccionada. No se reconstruye el modelo a partir de un nombre separado, evitando diferencias entre modelo anunciado y modelo graficado.
+- Si ninguna bomba cubre el diseno a 60 Hz, el programa presenta la alternativa valida mas cercana e informa que la regulacion descendente no puede corregir una falta de capacidad.
+- Para la bomba seleccionada, solo se recomienda la menor frecuencia entre 60 y 45 Hz, en pasos de 0.5 Hz, que cumple simultaneamente Qop >= Qd y Hop >= Hd. Una frecuencia que no alcanza uno de los dos requisitos no se recomienda aunque tenga menor error combinado.
+- Se utiliza una tolerancia numerica de 0.05 % para evitar falsos incumplimientos por redondeo de la solucion de la interseccion.
+
+COMPARACION DE POTENCIA
+- Potencia hidraulica: P_h = rho*g*Q*H.
+- Potencia estimada al eje: P_eje = P_h/eta_bomba. Se utiliza la eficiencia editable del modulo hidraulico como constante entre frecuencias, porque el archivo de curvas no contiene curvas de rendimiento.
+- Potencia de entrada estimada: P_entrada = P_eje/(eta_motor*eta_variador). Las eficiencias de motor y variador se toman de los campos editables del modulo FV (valores iniciales 90 % y 95 %).
+- La reduccion estimada compara la potencia de entrada a 60 Hz frente al punto real de operacion a la frecuencia minima que cumple.
+- Para comparar la energia electrica de entrada diaria estimada se calcula el tiempo que cada punto de operacion necesitaria para entregar el mismo volumen diario de diseno. Asi no se compara el consumo de 6 horas a 60 Hz (que podria bombear mas agua) contra 6 horas a menor frecuencia como si el volumen entregado fuese identico.
+- La carga respecto a P2 nominal es un indice aproximado: potencia al eje estimada dividida entre P2 nominal del catalogo. P2 es potencia nominal de salida del motor, no consumo electrico medido. El porcentaje de carga no equivale a una medicion de corriente o potencia absorbida.
+- P/P60=(f/60)^3 es una relacion ideal de afinidad y se muestra solo como referencia; no reemplaza la potencia absorbida real ni las curvas de eficiencia del fabricante.
+
+NOTAS TECNICAS IMPORTANTES
+- Las ecuaciones del catalogo usan H en m y Q en m3/h, ajustadas como H = a + b Q - c Q^2.
+- Para variar frecuencia se aplica H_f(Q) = a r^2 + b r Q - c Q^2, r = f/60.
+- Los rangos de caudal Qmin y Qmax tambien se escalan por r. En las graficas, si Qmin es mayor que cero, el tramo entre Q=0 y Qmin se dibuja punteado como extrapolacion matematica y no como dato de catalogo.
+- RPM indicadas son estimadas proporcionalmente desde 3450 rpm a 60 Hz; la velocidad real depende del motor, numero de polos, deslizamiento y variador.
+- P2 es la potencia nominal de salida del motor indicada en el Excel, no es la potencia electrica absorbida.
+- El Excel no contiene curvas de eficiencia, potencia absorbida, BEP ni NPSH. La eficiencia usada para estimar la potencia al eje y el dimensionamiento FV es un supuesto editable.
+- Las curvas de velocidad son aproximadas por leyes de afinidad; verificar limites del motor, variador y fabricante antes de operar.
+- La preseleccion por mapa de familias es una digitalizacion aproximada y no sustituye la seleccion por curva individual.
+- Los resultados son de predimensionamiento; deben verificarse con fichas tecnicas oficiales y datos de campo.

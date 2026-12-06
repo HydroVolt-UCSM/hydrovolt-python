@@ -1,0 +1,25 @@
+HYDROVOLT v1.4
+--------------
+CAMBIOS DE ESTA VERSION
+- Se corrige la inconsistencia entre modelo anunciado y bomba usada en los calculos. En automatico se utiliza directamente el mismo registro del modelo ganador para todos los textos, ecuaciones, graficas y resultados. Se actualizan las claves de estado de Streamlit para evitar reutilizar selecciones anteriores.
+- La primera curva se sigue calculando a 60 Hz y el modelo se selecciona una sola vez a esa frecuencia.
+- Se cambia la busqueda de frecuencia: ya no se elige la interseccion mas cercana sin comprobar capacidad. Se recomienda la MENOR frecuencia entre 60 y 45 Hz (pasos de 0.5 Hz) que cumple simultaneamente Qop >= Qd y Hop >= Hd.
+- Si no existe frecuencia que cumpla ambos requisitos, no se recomienda ninguna. El modulo FV no recibe un punto que incumpla el diseno.
+- La segunda grafica conserva las curvas completas de la misma bomba a 60, 55, 50 y 45 Hz. Los puntos de operacion indican si cumplen caudal y altura. La frecuencia minima factible se resalta cuando no coincide con las cuatro curvas de referencia.
+- Se incorpora una comparacion lado a lado de potencia al eje estimada a 60 Hz y a la frecuencia minima que cumple; ademas calcula potencia de entrada aproximada utilizando las eficiencias editables de motor y variador del modulo FV. Se muestra por separado la reduccion de potencia al eje y de entrada electrica en kW y porcentaje, carga estimada respecto a P2 nominal y energia de entrada equivalente para entregar el mismo volumen diario.
+- Se incorpora una tabla CSV con el barrido de frecuencias de 60 a 45 Hz en pasos de 0.5 Hz, que incluye Q, H, potencia hidraulica, potencia al eje, potencia de entrada estimada, reducciones de potencia respecto a 60 Hz, carga relativa y estado de cumplimiento.
+- Se diferencia la potencia estimada a partir de Q-H y eficiencias asumidas de la relacion ideal de afinidad P/P60=(f/60)^3.
+- Se actualizan la documentacion y el lanzador a v1.4.
+
+PRUEBAS REALIZADAS
+- Compilacion sintactica de app.py, pump_selection.py y selector_core.py.
+- Prueba de regresion con F 40/125A y una curva de sistema de referencia: el algoritmo encuentra 56.0 Hz como la menor frecuencia que cumple; 55.5 Hz y menores no cumplen.
+- Prueba de estimacion de potencia hidraulica y al eje a 60 Hz y a la frecuencia recomendada.
+- Evaluacion del algoritmo para 63 modelos y 31 frecuencias (1,953 combinaciones modelo-frecuencia).
+
+LIMITACIONES
+- La potencia al eje depende de la eficiencia de bomba editable, asumida constante entre frecuencias porque el catálogo no contiene curvas de eficiencia. La potencia de entrada utiliza ademas las eficiencias editables de motor y variador.
+- P2 es potencia nominal de salida del motor, no consumo electrico real.
+- La energia electrica de entrada equivalente para igual volumen diario ajusta las horas de bombeo de cada punto; no es una factura electrica ni una medicion de ahorro electrico.
+- La ley de afinidad de potencia es orientativa y no reemplaza curvas de potencia absorbida del fabricante.
+- El catalogo no incluye BEP ni NPSH; la operacion final debe verificarse con fichas tecnicas oficiales.
