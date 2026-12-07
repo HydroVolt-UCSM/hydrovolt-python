@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 HydroVolt-UCSM. Ver el archivo LICENSE.
+# HydroVolt-Python: https://github.com/HydroVolt-UCSM/hydrovolt-python
 """Funciones de selección y escalamiento de curvas Pedrollo serie F."""
 from __future__ import annotations
 
