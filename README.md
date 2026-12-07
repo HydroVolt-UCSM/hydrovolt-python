@@ -90,6 +90,7 @@ The test suite runs automatically on every push and pull request (GitHub Actions
 | `tests/validation/test_tacamani_puno.py` | Field case in Tacamani, Puno, Peru (3820 m a.s.l.): friction loss, hydraulic power, daily energy, PV size and incremental NPV of PV vs a gasoline genset reproduce the published values (Leqque Fernández & Coanqui Huayta, 2025). |
 | `tests/validation/test_habib_2023.py` | Hydraulic and shaft power and Pedrollo F coverage of the 51 m³/h at 60.5 m duty point of Habib et al. (2023). |
 | `tests/validation/test_kaymaz_ozcanli_2026.py` | Specific pumping energy (kWh/m³) and PV kWp per hectare of Kaymaz Ozcanli & Dogan (2026). |
+| `tests/validation/test_xie_2021.py` | Annual diesel consumption (Eq. 8, 0.4 L/kWh) and present value of diesel fuel for 0, 2 and 4 % price escalation (Eq. 12) of Xie et al. (2021); the only difference is the documented timing convention (beginning vs end of year). |
 
 Validation tests feed each function with the inputs published in the source and compare the outputs with the published results; the tolerance and the source section are stated in each test.
 
@@ -116,6 +117,7 @@ If you use HydroVolt-Python, please cite it using the metadata in [`CITATION.cff
 - Crane Co. (2013). *Flow of fluids through valves, fittings and pipe* (Technical Paper No. 410).
 - Habib, S., et al. (2023). Technical modelling of solar photovoltaic water pumping system and evaluation of system performance and their socio-economic impact. *Heliyon*, 9, e16105. <https://doi.org/10.1016/j.heliyon.2023.e16105>
 - Kaymaz Ozcanli, A., & Dogan, F. N. (2026). Techno-economic assessment of grid-connected and off-grid solar water pumping for sugar beet irrigation in Konya, Türkiye. *Sustainability*, 18, 4786. <https://doi.org/10.3390/su18104786>
+- Xie, H., Ringler, C., & Hossain Mondal, M. A. (2021). Solar or diesel: A comparison of costs for groundwater-fed irrigation in sub-Saharan Africa under two energy solutions. *Earth's Future*, 9, e2020EF001611. <https://doi.org/10.1029/2020EF001611>
 - Leqque Fernández, C., & Coanqui Huayta, L. (2025). *Diseño e implementación de un sistema fotovoltaico para una bomba hidráulica sumergible de 1 HP destinada al riego en la localidad de Tacamani a 3820 msnm* [Undergraduate thesis, Universidad Nacional de Juliaca].
 
 ## License

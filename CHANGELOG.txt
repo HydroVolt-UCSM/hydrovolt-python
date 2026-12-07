@@ -3,7 +3,7 @@ HYDROVOLT v1.6.0
 PREPARACION PARA PUBLICACION (SoftwareX)
 - Nuevo modulo hydrovolt_core.py con las funciones de calculo (catalogos de regiones y cultivos, descarga NASA POWER, ETo FAO-56, Colebrook-White, Crane, curva del sistema, dimensionamiento FV y volumen bruto de riego). No importa Streamlit: se puede usar desde scripts y pruebas. app.py queda como interfaz y conserva la cache de 12 h de NASA POWER.
 - Nuevas funciones gross_daily_volume_m3 y monthly_gross_volume_m3 (la pestana Agricultura usa la segunda).
-- Pruebas de validacion en tests/validation/: ejemplos 8 y 18 de FAO-56; caso peruano de Tacamani, Puno (Leqque y Coanqui, 2025): friccion, potencia, energia diaria, tamano FV y VAN incremental FV vs grupo; Habib et al. (2023): potencias y seleccion Pedrollo; Kaymaz Ozcanli y Dogan (2026): energia especifica y kWp/ha.
+- Pruebas de validacion en tests/validation/: ejemplos 8 y 18 de FAO-56; caso peruano de Tacamani, Puno (Leqque y Coanqui, 2025): friccion, potencia, energia diaria, tamano FV y VAN incremental FV vs grupo; Habib et al. (2023): potencias y seleccion Pedrollo; Kaymaz Ozcanli y Dogan (2026): energia especifica y kWp/ha; Xie et al. (2021): consumo anual de diesel (Ec. 8) y valor presente del combustible (Ec. 12).
 - Prueba de humo de la interfaz (streamlit.testing) y pruebas unitarias del modulo central.
 - Integracion continua con GitHub Actions (Ubuntu y Windows; Python 3.10, 3.12 y 3.13).
 - README completo, CITATION.cff y cabecera de licencia MIT (SPDX) en cada archivo .py.
