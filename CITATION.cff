@@ -20,6 +20,8 @@ authors:
     affiliation: "Universidad Católica de Santa María"
     orcid: "https://orcid.org/0009-0002-7150-8111"
 version: "1.5.1"
+doi: "10.5281/zenodo.24910743"
+date-released: "2026-12-07"
 license: MIT
 repository-code: "https://github.com/HydroVolt-UCSM/hydrovolt-python"
 keywords:
