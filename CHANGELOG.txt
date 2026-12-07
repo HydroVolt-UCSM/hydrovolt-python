@@ -1,4 +1,4 @@
-HYDROVOLT v1.6.0
+HYDROVOLT v1.5.1
 ----------------
 PREPARACION PARA PUBLICACION (SoftwareX)
 - Nuevo modulo hydrovolt_core.py con las funciones de calculo (catalogos de regiones y cultivos, descarga NASA POWER, ETo FAO-56, Colebrook-White, Crane, curva del sistema, dimensionamiento FV y volumen bruto de riego). No importa Streamlit: se puede usar desde scripts y pruebas. app.py queda como interfaz y conserva la cache de 12 h de NASA POWER.
@@ -7,10 +7,8 @@ PREPARACION PARA PUBLICACION (SoftwareX)
 - Prueba de humo de la interfaz (streamlit.testing) y pruebas unitarias del modulo central.
 - Integracion continua con GitHub Actions (Ubuntu y Windows; Python 3.10, 3.12 y 3.13).
 - README completo, CITATION.cff y cabecera de licencia MIT (SPDX) en cada archivo .py.
-- Sin cambios en los resultados numericos respecto a v1.5.1.
+- Sin cambios en los resultados numericos.
 
-HYDROVOLT v1.5.1
-----------------
 CORRECCIONES AL MODULO ECONOMICO (revision del 6-dic-2026)
 - Volumen anual = demanda real: la pestana Agricultura calcula la demanda bruta de los 12 meses, V_m = max(0, ETo_m*Kc - Peff_m)/eta * 10 * A * dias_m [m3/mes], y la guarda para la evaluacion economica. Ambos sistemas bombean solo ese volumen; las horas anuales son V_anio/Q_op. Antes se bombeaba el caudal de diseno todos los dias de bombeo, lo que sobreestimaba el combustible diesel. Si la demanda de un mes supera la capacidad del diseno (Q*h*dias) se limita y se avisa (el mes de diseno no era el critico). Sin demanda mensual (modo ejemplo) se usa el criterio anterior con aviso.
 - Aviso en Agricultura cuando el mes de evaluacion no es el de mayor demanda neta.

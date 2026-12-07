@@ -37,7 +37,7 @@ PUMP_MODELS, PUMP_FAMILIES = load_pump_catalog(PUMP_CATALOG_PATH)
 # =============================================================================
 
 st.set_page_config(
-    page_title="HYDROVOLT v1.6.0 | Irrigación fotovoltaica",
+    page_title="HYDROVOLT v1.5.1 | Irrigación fotovoltaica",
     page_icon="💧",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -1627,4 +1627,4 @@ with tab_method:
     st.markdown('<div class="warn-box"><b>Advertencia de alcance:</b> las listas de cultivos por departamento son una base inicial de cultivos regionalmente representativos; no constituyen un mapa oficial de aptitud agroecológica ni garantizan que sean recomendables en cualquier distrito. La recomendación de riego y sus eficiencias son criterios iniciales editables, no una selección agronómica definitiva. Antes de cerrar la tesis, deben contrastarse con estadísticas MIDAGRI/SIEA, INIA, suelo, topografía, calidad y disponibilidad de agua y calendario de siembra local. La preselección de familia Pedrollo proviene de contornos digitalizados aproximadamente; las ecuaciones H–Q se ajustan a los puntos del Excel proporcionado y no sustituyen la curva oficial del fabricante. No se dispone todavía de curvas de eficiencia, BEP ni NPSH para verificar el punto óptimo completo.</div>', unsafe_allow_html=True)
 
 st.markdown("---")
-st.caption("HYDROVOLT · Versión 1.6.0 en Python · Todos los resultados son de pre-dimensionamiento y deben validarse con datos de campo y fichas técnicas oficiales.")
+st.caption("HYDROVOLT · Versión 1.5.1 en Python · Todos los resultados son de pre-dimensionamiento y deben validarse con datos de campo y fichas técnicas oficiales.")

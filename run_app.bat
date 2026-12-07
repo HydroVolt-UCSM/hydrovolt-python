@@ -2,7 +2,7 @@
 setlocal
 cd /d "%~dp0"
 echo ===============================================
-echo        HYDROVOLT v1.6.0 - IRRIGACION FV
+echo        HYDROVOLT v1.5.1 - IRRIGACION FV
 echo ===============================================
 where py >nul 2>nul
 if %errorlevel%==0 (
