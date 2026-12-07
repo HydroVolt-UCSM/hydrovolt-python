@@ -1,6 +1,9 @@
-HYDROVOLT - VERSION 1.5.1
+HYDROVOLT - VERSION 1.6.0
 =======================
 Aplicacion web local en Python/Streamlit para la evaluacion preliminar de sistemas de irrigacion fotovoltaica en el Peru.
+
+NOVEDADES DE V1.6.0
+- Calculos separados en hydrovolt_core.py, pruebas de validacion (tests/validation), integracion continua y README en ingles. Ver CHANGELOG.
 
 NOVEDADES DE V1.5.1
 - Volumen anual de la evaluacion economica = demanda bruta de los 12 meses; reposicion de electrobombas; valor residual; costos iniciales con fuente en cost_defaults.json; pruebas automaticas (carpeta tests). Ver CHANGELOG.
@@ -19,7 +22,8 @@ NOVEDADES DE V1.4
 - Se distingue la potencia de entrada estimada con eficiencias asumidas de la ley ideal de afinidad P/P60=(f/60)^3.
 
 ARCHIVOS
-- app.py: interfaz Streamlit y flujo de calculo principal.
+- app.py: interfaz Streamlit.
+- hydrovolt_core.py: funciones de calculo sin interfaz (NASA POWER, FAO-56, hidraulica, FV, demanda de riego).
 - economic_analysis.py: calculos economicos (flujos, VAN, TIR, recuperacion, conversion de monedas).
 - economic_tab.py: interfaz de la pestana Viabilidad economica.
 - cost_defaults.json: valores iniciales de costos con su fuente, fecha y estado (reemplazar los PENDIENTE por cotizaciones).

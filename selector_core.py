@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 HydroVolt-UCSM. Ver el archivo LICENSE.
+# HydroVolt-Python: https://github.com/HydroVolt-UCSM/hydrovolt-python
 """Preselección de familias Pedrollo a partir del mapa Q-H suministrado.
 
 Mapa de referencia: 3450 min-1, 60 Hz. Los contornos se redigitalizaron

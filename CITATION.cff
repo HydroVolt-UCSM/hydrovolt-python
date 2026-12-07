@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "HydroVolt-Python: techno-economic pre-sizing of photovoltaic versus diesel water pumping for small-scale irrigation in Peru"
+type: software
+authors:
+  - family-names: "Arapa Quispe"
+    given-names: "Carlos Antonio"
+    affiliation: "Universidad Católica de Santa María"
+  - family-names: "Barreda Gómez"
+    given-names: "Ernesto Martín"
+    affiliation: "Universidad Católica de Santa María"
+  - family-names: "Pomareda Condori"
+    given-names: "Alejandro Guillermo"
+    affiliation: "Universidad Católica de Santa María"
+  - family-names: "Taco Vargas"
+    given-names: "Marco Antonio"
+    affiliation: "Universidad Católica de Santa María"
+version: "1.6.0"
+license: MIT
+repository-code: "https://github.com/HydroVolt-UCSM/hydrovolt-python"
+keywords:
+  - photovoltaic water pumping
+  - irrigation
+  - FAO-56
+  - NASA POWER
+  - techno-economic analysis
+  - Peru
+abstract: >-
+  Open-source Streamlit application that links NASA POWER climate data, FAO-56
+  crop water demand, pipe hydraulics, Pedrollo F pump selection with variable
+  frequency, photovoltaic array sizing and a life-cycle economic comparison
+  with diesel pumping for 1-10 ha irrigation sites in Peru.
