@@ -2,6 +2,7 @@
 
 [![tests](https://github.com/HydroVolt-UCSM/hydrovolt-python/actions/workflows/tests.yml/badge.svg)](https://github.com/HydroVolt-UCSM/hydrovolt-python/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24910743.svg)](https://doi.org/10.5281/zenodo.24910743)
 
 **Techno-economic pre-sizing of solar photovoltaic (PV) water pumping versus diesel pumping for small-scale irrigation (1–10 ha) in Peru.**
 
@@ -108,7 +109,11 @@ Validation tests feed each function with the inputs published in the source and 
 
 ## How to cite
 
-If you use HydroVolt-Python, please cite it using the metadata in [`CITATION.cff`](CITATION.cff) (GitHub shows a *Cite this repository* button). A DOI will be added when the first archived release is published.
+If you use HydroVolt-Python, please cite the archived release on Zenodo:
+
+> Arapa Quispe, C. A., Barreda Gómez, E. M., Pomareda Condori, A. G., & Taco Vargas, M. A. (2026). *HydroVolt-Python: techno-economic pre-sizing of photovoltaic versus diesel water pumping for small-scale irrigation in Peru* (Version 1.5.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24910743
+
+The same metadata are in [`CITATION.cff`](CITATION.cff) (GitHub shows a *Cite this repository* button).
 
 ## Main references
 
