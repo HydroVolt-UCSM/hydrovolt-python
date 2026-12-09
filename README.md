@@ -111,7 +111,7 @@ Validation tests feed each function with the inputs published in the source and 
 
 If you use HydroVolt-Python, please cite the archived release on Zenodo:
 
-> Arapa Quispe, C. A., Barreda Gómez, E. M., Pomareda Condori, A. G., & Taco Vargas, M. A. (2026). *HydroVolt-Python: techno-economic pre-sizing of photovoltaic versus diesel water pumping for small-scale irrigation in Peru* (Version 1.5.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24910743
+> Arapa Quispe, C. A., Barreda Gómez, E. M., Pomareda Condori, A. G., Taco Vargas, M. A., & Valdez Loaiza, J. C. (2026). *HydroVolt-Python: techno-economic pre-sizing of photovoltaic versus diesel water pumping for small-scale irrigation in Peru* (Version 1.5.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24910743
 
 The same metadata are in [`CITATION.cff`](CITATION.cff) (GitHub shows a *Cite this repository* button).
 
